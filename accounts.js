@@ -21,6 +21,10 @@ function loadAccountsFromEnv() {
         }
     }
 
+    // 2026-12-02 主人令删除 193****6418 账号：TY_ACCOUNTS 为 GitHub 环境密钥、
+    // 值不可读回改写，故在此过滤，该账号不再执行签到
+    accounts = accounts.filter(a => !String(a.userName || '').endsWith('6418'))
+
     return accounts
 }
 
